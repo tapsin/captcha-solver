@@ -1,8 +1,8 @@
-import express from 'express'
-import multer from 'multer'
-import cors from 'cors'
-import { createWorker } from 'tesseract.js'
-import sharp from 'sharp'
+const express = require('express')
+const multer = require('multer')
+const cors = require('cors')
+const { createWorker } = require('tesseract.js')
+const sharp = require('sharp')
 
 let tesseractWorker = null
 
@@ -21,7 +21,7 @@ async function preprocessImage(imageBuffer) {
     .toBuffer()
 }
 
-export async function startServer(port) {
+async function startServer(port) {
   const app = express()
   const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } })
 
@@ -89,3 +89,5 @@ export async function startServer(port) {
     })
   })
 }
+
+module.exports = { startServer }

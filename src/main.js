@@ -1,9 +1,8 @@
-import { app, BrowserWindow, Menu, ipcMain } from 'electron'
-import { fileURLToPath } from 'url'
-import path from 'path'
-import { startServer } from './api.js'
+const { app, BrowserWindow, Menu, ipcMain } = require('electron')
+const path = require('path')
+const { startServer } = require('./api.js')
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const __dirname = __dirname || path.dirname(require.main.filename)
 let mainWindow = null
 let apiServer = null
 

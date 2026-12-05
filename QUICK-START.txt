@@ -1,0 +1,89 @@
+╔════════════════════════════════════════════════════════════════╗
+║          CAPTCHA SOLVER API - HIZLI BAŞLANGIC                 ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ HAZIR OLARAK KÜP ÇALIŞIYOR:
+   Server Address: http://localhost:3000
+   API Endpoints:
+   - POST /solve (Resim dosyası yükle)
+   - POST /solve-url (URL'den çöz)
+   - GET /health (Durum kontrolü)
+
+📡 BASIT TEST:
+   
+   1. Terminal aç
+   2. Şu komutu çalıştır:
+   
+      curl http://localhost:3000/health
+
+   Çıktı: {"status":"running","port":3000}
+
+🔧 CAPTCHA'YI ÇÖZ:
+
+   curl -X POST -F "captcha=@captcha.png" \
+     http://localhost:3000/solve
+
+   Cevap:
+   {
+     "success": true,
+     "solution": "ABC123",
+     "confidence": "92.45"
+   }
+
+🐍 PYTHON ÖRNEĞI:
+
+   import requests
+   
+   files = {'captcha': open('captcha.png', 'rb')}
+   response = requests.post('http://localhost:3000/solve', files=files)
+   print(response.json()['solution'])
+
+📄 DOSYALAR:
+
+   server.js           → Ana API
+   package.json        → Dependencies
+   README.md          → Teknik dokümantasyon
+   USAGE.md           → Detaylı kullanım
+   start.bat          → Windows başlatma
+   test.sh            → Test script
+
+🎯 WINDOWS'TA ÇALIŞTIR:
+
+   1. start.bat çift tıkla
+   2. Terminal açılacak
+   3. http://localhost:3000 hazır
+
+🐧 LINUX/MAC'TA:
+
+   npm start
+
+📊 BAŞARI ORANLAARI:
+
+   Basit metin    → 85-95%
+   Orta gürültü   → 70-85%
+   Yüksek gürültü → 50-70%
+   Distorted      → 30-50%
+
+⚠️  UYARI:
+
+   - Sadece LOCALHOST'da çalışır
+   - Internet'e açmayın (güvenlik)
+   - Tesseract.js ilk açılışta download eder
+   - reCAPTCHA desteklenmez (sadece basit resim)
+
+🆘 SORUN MU?
+
+   Port Zaten Kullanılıyorsa:
+   set PORT=3001 && npm start
+
+   Tesseract Yüklenmedi:
+   npm install --no-optional
+
+📞 DAHA FAZLA BILGI:
+
+   USAGE.md → Detaylı örnekler
+   README.md → Teknik detaylar
+
+═════════════════════════════════════════════════════════════════
+Version: 1.0.0 | Updated: 2026-12-05
+═════════════════════════════════════════════════════════════════

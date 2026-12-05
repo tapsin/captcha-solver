@@ -1,7 +1,6 @@
 {
   "name": "captcha-solver-desktop",
   "version": "1.0.0",
-  "type": "module",
   "main": "src/main.js",
   "homepage": "./",
   "scripts": {
