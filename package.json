@@ -1,6 +1,6 @@
 {
   "name": "captcha-solver-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "src/main.js",
   "homepage": "./",
   "scripts": {
@@ -27,18 +27,11 @@
       "node_modules/**/*"
     ],
     "win": {
-      "target": ["nsis", "portable"],
+      "target": ["portable"],
       "certificateFile": null,
       "certificatePassword": null,
       "signingHashAlgorithms": ["sha256"],
       "sign": null
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "CAPTCHA Solver"
     }
   }
 }
