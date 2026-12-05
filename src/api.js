@@ -2,7 +2,7 @@ const express = require('express')
 const multer = require('multer')
 const cors = require('cors')
 const { createWorker } = require('tesseract.js')
-const sharp = require('sharp')
+const { read } = require('jimp')
 
 let tesseractWorker = null
 
@@ -14,11 +14,12 @@ async function initTesseract() {
 }
 
 async function preprocessImage(imageBuffer) {
-  return await sharp(imageBuffer)
-    .grayscale()
-    .threshold(150)
-    .sharpen()
-    .toBuffer()
+  const image = await read(imageBuffer)
+  return await image
+    .greyscale()
+    .contrast({ delta: 0.5 })
+    .sharpen({ sigma: 2 })
+    .toBuffer('image/png')
 }
 
 async function startServer(port) {
