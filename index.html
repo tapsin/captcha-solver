@@ -287,6 +287,21 @@
       </div>
 
       <div class="endpoint">
+        <span class="method post">POST</span> <code>/recaptcha</code>
+        <p style="margin-top: 10px; color: #666;">Solve reCAPTCHA/hCaptcha via 2Captcha (requires API key)</p>
+        <div class="example">curl -X POST http://localhost:3000/recaptcha \
+  -H "Content-Type: application/json" \
+  -d '{
+    "captchaUrl": "https://example.com",
+    "apiKey": "your-2captcha-key"
+  }'</div>
+        <p style="margin-top: 10px; font-size: 12px;">
+          <strong>Get API Key:</strong> https://2captcha.com (Free trial available)<br>
+          <strong>Response:</strong> { "success": true, "token": "...", "captchaId": "..." }
+        </p>
+      </div>
+
+      <div class="endpoint">
         <span class="method get">GET</span> <code>/health</code>
         <p style="margin-top: 10px; color: #666;">Health check</p>
         <div class="example">curl http://localhost:3000/health</div>
@@ -306,24 +321,41 @@ print(response.json()['solution'])</div>
       <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
         <tr style="background: #f5f5f5;">
           <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">CAPTCHA Type</th>
+          <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">Method</th>
           <th style="border: 1px solid #ddd; padding: 10px; text-align: right;">Success Rate</th>
         </tr>
         <tr>
           <td style="border: 1px solid #ddd; padding: 10px;">Simple Text</td>
+          <td style="border: 1px solid #ddd; padding: 10px;">Tesseract.js</td>
           <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">85-95%</td>
         </tr>
         <tr style="background: #f9f9f9;">
           <td style="border: 1px solid #ddd; padding: 10px;">Medium Noise</td>
+          <td style="border: 1px solid #ddd; padding: 10px;">Tesseract.js</td>
           <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">70-85%</td>
         </tr>
         <tr>
-          <td style="border: 1px solid #ddd; padding: 10px;">High Noise</td>
-          <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">50-70%</td>
+          <td style="border: 1px solid #ddd; padding: 10px;">reCAPTCHA v2/v3</td>
+          <td style="border: 1px solid #ddd; padding: 10px;">2Captcha API</td>
+          <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">90-99%</td>
+        </tr>
+        <tr style="background: #f9f9f9;">
+          <td style="border: 1px solid #ddd; padding: 10px;">hCaptcha</td>
+          <td style="border: 1px solid #ddd; padding: 10px;">2Captcha API</td>
+          <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">90-99%</td>
         </tr>
       </table>
 
+      <div class="info-box" style="background: #e8f5e9; border-left-color: #4caf50; margin-top: 20px;">
+        <strong style="color: #2e7d32;">✅ 2Captcha Integration</strong>
+        <p style="margin-top: 5px; font-size: 14px;">
+          Free trial with $2 credits. ~$0.001 per CAPTCHA.<br>
+          Sign up: <a href="https://2captcha.com" target="_blank" style="color: #2e7d32; text-decoration: underline;">https://2captcha.com</a>
+        </p>
+      </div>
+
       <div class="footer">
-        <p>CAPTCHA Solver v1.0.0</p>
+        <p>CAPTCHA Solver v1.0.2</p>
         <p>© 2026 All Rights Reserved</p>
       </div>
     </div>
