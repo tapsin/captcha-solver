@@ -2,7 +2,6 @@ const { app, BrowserWindow, Menu, ipcMain } = require('electron')
 const path = require('path')
 const { startServer } = require('./api.js')
 
-const __dirname = __dirname || path.dirname(require.main.filename)
 let mainWindow = null
 let apiServer = null
 
