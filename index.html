@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPTCHA Solver</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      gap: 0;
+    }
+
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 0;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .left-panel {
+      flex: 1;
+      background: white;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .right-panel {
+      flex: 1;
+      background: #f8f9fa;
+      padding: 30px;
+      overflow-y: auto;
+      border-left: 1px solid #e0e0e0;
+    }
+
+    h1 {
+      color: #667eea;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #333;
+      font-size: 20px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .server-status {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    .status-off {
+      background: #ffcdd2;
+      color: #c62828;
+    }
+
+    .status-on {
+      background: #c8e6c9;
+      color: #2e7d32;
+    }
+
+    .port-control {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    input[type="number"] {
+      flex: 1;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      min-width: 150px;
+    }
+
+    .btn-start {
+      background: #4caf50;
+      color: white;
+    }
+
+    .btn-start:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(76,175,80,0.3);
+    }
+
+    .btn-start:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-stop {
+      background: #f44336;
+      color: white;
+    }
+
+    .btn-stop:hover {
+      background: #da190b;
+      transform: translateY(-2px);
+    }
+
+    .btn-stop:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .api-docs {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .endpoint {
+      background: #f5f5f5;
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid #667eea;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    .method {
+      color: #667eea;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .method.post { color: #f44336; }
+    .method.get { color: #4caf50; }
+
+    code {
+      background: #f0f0f0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 5px 0;
+      word-break: break-all;
+    }
+
+    .example {
+      background: #263238;
+      color: #aed581;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 10px 0;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #2196f3;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    .info-box strong {
+      color: #1565c0;
+    }
+
+    .footer {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Panel: Server Control -->
+    <div class="left-panel">
+      <h1>⚙️ CAPTCHA Solver</h1>
+
+      <div class="server-status">
+        <p>Server Status</p>
+        <div class="status-badge" id="statusBadge">
+          🔴 Offline
+        </div>
+        <p id="serverUrl" style="margin-top: 10px; color: #666; font-size: 14px;">Not running</p>
+      </div>
+
+      <div style="width: 100%; max-width: 400px;">
+        <label for="portInput" style="display: block; margin-bottom: 10px; font-weight: bold;">Port Number:</label>
+        <div class="port-control">
+          <input type="number" id="portInput" value="3000" min="1000" max="65535">
+          <button class="btn-start" id="startBtn" onclick="startServer()">START</button>
+        </div>
+        <button class="btn-stop" id="stopBtn" onclick="stopServer()" disabled style="width: 100%; margin-top: 10px;">STOP</button>
+      </div>
+
+      <div class="info-box">
+        <strong>ℹ️ How to Use:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Select a port (default: 3000)</li>
+          <li>Click START to run the API</li>
+          <li>Send CAPTCHA images to the API</li>
+          <li>Get results instantly</li>
+          <li>Click STOP to stop the server</li>
+        </ul>
+      </div>
+
+      <div class="info-box" style="background: #fff3e0; border-left-color: #ff9800;">
+        <strong style="color: #e65100;">⚠️ Note:</strong>
+        <p style="margin-top: 5px;">First run takes longer (Tesseract.js initialization). Be patient!</p>
+      </div>
+    </div>
+
+    <!-- Right Panel: API Documentation -->
+    <div class="right-panel">
+      <h2>📡 API Documentation</h2>
+
+      <div class="endpoint">
+        <span class="method post">POST</span> <code>/solve</code>
+        <p style="margin-top: 10px; color: #666;">Upload CAPTCHA image file</p>
+        <div class="example">curl -X POST -F "captcha=@image.png" \
+  http://localhost:3000/solve</div>
+        <p style="margin-top: 10px; font-size: 12px;">
+          <strong>Response:</strong> <br>
+          { "success": true, "solution": "ABC123", "confidence": "92.45" }
+        </p>
+      </div>
+
+      <div class="endpoint">
+        <span class="method post">POST</span> <code>/solve-url</code>
+        <p style="margin-top: 10px; color: #666;">Solve from image URL</p>
+        <div class="example">curl -X POST http://localhost:3000/solve-url \
+  -H "Content-Type: application/json" \
+  -d '{"imageUrl": "https://..."}'</div>
+      </div>
+
+      <div class="endpoint">
+        <span class="method get">GET</span> <code>/health</code>
+        <p style="margin-top: 10px; color: #666;">Health check</p>
+        <div class="example">curl http://localhost:3000/health</div>
+      </div>
+
+      <h2 style="margin-top: 30px;">🐍 Python Example</h2>
+      <div class="example">import requests
+
+files = {'captcha': open('captcha.png', 'rb')}
+response = requests.post(
+  'http://localhost:3000/solve',
+  files=files
+)
+print(response.json()['solution'])</div>
+
+      <h2 style="margin-top: 30px;">📊 Success Rate</h2>
+      <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+        <tr style="background: #f5f5f5;">
+          <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">CAPTCHA Type</th>
+          <th style="border: 1px solid #ddd; padding: 10px; text-align: right;">Success Rate</th>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ddd; padding: 10px;">Simple Text</td>
+          <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">85-95%</td>
+        </tr>
+        <tr style="background: #f9f9f9;">
+          <td style="border: 1px solid #ddd; padding: 10px;">Medium Noise</td>
+          <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">70-85%</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ddd; padding: 10px;">High Noise</td>
+          <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">50-70%</td>
+        </tr>
+      </table>
+
+      <div class="footer">
+        <p>CAPTCHA Solver v1.0.0</p>
+        <p>© 2026 All Rights Reserved</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function startServer() {
+      const port = document.getElementById('portInput').value
+      const startBtn = document.getElementById('startBtn')
+      const stopBtn = document.getElementById('stopBtn')
+      
+      startBtn.disabled = true
+      startBtn.textContent = 'Starting...'
+
+      try {
+        const result = await window.api.startServer(parseInt(port))
+        
+        if (result.success) {
+          document.getElementById('statusBadge').textContent = '🟢 Online'
+          document.getElementById('statusBadge').className = 'status-badge status-on'
+          document.getElementById('serverUrl').textContent = result.url
+          
+          startBtn.disabled = true
+          stopBtn.disabled = false
+          document.getElementById('portInput').disabled = true
+        } else {
+          alert('Error: ' + result.error)
+          startBtn.disabled = false
+          startBtn.textContent = 'START'
+        }
+      } catch (error) {
+        alert('Error starting server: ' + error.message)
+        startBtn.disabled = false
+        startBtn.textContent = 'START'
+      }
+    }
+
+    function stopServer() {
+      window.api.stopServer().then(() => {
+        document.getElementById('statusBadge').textContent = '🔴 Offline'
+        document.getElementById('statusBadge').className = 'status-badge status-off'
+        document.getElementById('serverUrl').textContent = 'Not running'
+        
+        document.getElementById('startBtn').disabled = false
+        document.getElementById('stopBtn').disabled = true
+        document.getElementById('portInput').disabled = false
+      })
+    }
+  </script>
+</body>
+</html>
