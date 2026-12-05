@@ -79,6 +79,51 @@ async function startServer(port) {
     }
   })
 
+  app.post('/recaptcha', express.json(), async (req, res) => {
+    try {
+      const { captchaUrl, apiKey } = req.body
+      if (!captchaUrl || !apiKey) return res.status(400).json({ error: 'Missing captchaUrl or apiKey' })
+
+      const formData = new URLSearchParams()
+      formData.append('clientkey', apiKey)
+      formData.append('captchaurl', captchaUrl)
+      formData.append('method', 'recaptcha')
+
+      const response = await fetch('http://api.2captcha.com/in.php', {
+        method: 'POST',
+        body: formData
+      })
+      const captchaId = await response.text()
+
+      if (captchaId.includes('ERROR')) {
+        return res.status(400).json({ success: false, error: captchaId })
+      }
+
+      await new Promise(r => setTimeout(r, 3000))
+
+      let result = null
+      for (let i = 0; i < 20; i++) {
+        const checkResponse = await fetch(`http://api.2captcha.com/res.php?key=${apiKey}&action=get&captchaid=${captchaId}&json=1`)
+        result = await checkResponse.json()
+
+        if (result.status === 0) {
+          await new Promise(r => setTimeout(r, 2000))
+          continue
+        }
+        break
+      }
+
+      res.json({
+        success: result.status === 1,
+        token: result.request,
+        captchaId: captchaId,
+        timestamp: new Date().toISOString()
+      })
+    } catch (error) {
+      res.status(500).json({ success: false, error: error.message })
+    }
+  })
+
   app.get('/health', (req, res) => {
     res.json({ status: 'running', port: port })
   })
