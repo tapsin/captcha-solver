@@ -162,9 +162,9 @@ curl -X POST -F "captcha=@image.png" http://localhost:3000/solve | jq .
 
 Eğer bu proje sana yararlı olduysa, lütfen destekle:
 
+- **Bağış**: [nowpayments.io/donation/tapsin](https://nowpayments.io/donation/tapsin)
 - **GitHub Sponsor**: [Sponsor olmak için tıkla](https://github.com/sponsors/tapsin)
 - **Ko-fi**: [Ko-fi.com/tapsin](https://ko-fi.com/tapsin)
-- **PayPal**: [paypal.me/sercantapsin](https://paypal.me/sercantapsin)
 - ⭐ **GitHub'da yıldız ver** — Gratis ve yardımcı! 
 
 ---
