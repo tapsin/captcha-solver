@@ -1,6 +1,6 @@
 {
   "name": "captcha-solver-desktop",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "src/main.js",
   "homepage": "./",
   "scripts": {
@@ -23,6 +23,7 @@
     "appId": "com.captcha-solver.app",
     "productName": "CAPTCHA Solver",
     "files": [
+      "index.html",
       "src/**/*",
       "node_modules/**/*"
     ],
